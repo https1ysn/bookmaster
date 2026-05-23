@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legendary Reads | Discover Timeless Books</title>
+  <meta name="description" content="Explore the most celebrated fantasy, sci-fi, classics, and horror novels curated by book lovers." />
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- Global SVG gradient definition (fixes half-star ID collision) -->
+  <svg id="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="halfStarGrad" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="50%" stop-color="#D97706"/>
+        <stop offset="50%" stop-color="#DFD8CE"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ── Navbar ─────────────────────────────────────────── -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="./index.html" class="logo" aria-label="Legendary Reads home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             class="logo-icon" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <span>Legendary<span class="logo-accent">Reads</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Toggle navigation menu" aria-expanded="false"
+              aria-controls="navLinks">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="6"  x2="21" y2="6"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#catalog">Collection</a>
+        <a href="#catalog">Genres</a>
+        <a href="#catalog">Top Rated</a>
+      </nav>
+    </div>
+  </nav>
+
+  <!-- ── Hero ──────────────────────────────────────────── -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-content">
+
+      <div class="hero-badge" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <span>Curated Library of Masterpieces</span>
+      </div>
+
+      <h1 id="heroTitle" class="hero-title">
+        Discover Your Next<br>
+        <span class="text-gradient">Legendary Read</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Explore the most celebrated fantasy, sci-fi, classics, and horror novels
+        that have shaped literature and captivated millions.
+      </p>
+
+      <a href="#catalog" class="hero-btn">
+        Explore the Collection
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </a>
+
+      <div class="hero-stats" aria-label="Library statistics">
+        <div class="hero-stat">
+          <strong>10</strong>
+          <span>Legendary Books</span>
+        </div>
+        <div class="hero-stat">
+          <strong>12</strong>
+          <span>Genres</span>
+        </div>
+        <div class="hero-stat">
+          <strong>1M+</strong>
+          <span>Readers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Catalog ────────────────────────────────────────── -->
+  <section id="catalog" class="catalog" aria-labelledby="catalogTitle">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <h2 id="catalogTitle">The Collection</h2>
+        <p>Browse our curated selection of legendary literature.</p>
+      </div>
+
+      <!-- Search & Sort -->
+      <div class="controls reveal">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="searchInput"
+                 placeholder="Search by title, author, or genre…"
+                 aria-label="Search books" autocomplete="off" />
+        </div>
+
+        <label for="sortSelect" class="sr-only">Sort books</label>
+        <select id="sortSelect" class="sort-select" aria-label="Sort books">
+          <option value="popularity">Most Popular</option>
+          <option value="rating">Highest Rated</option>
+          <option value="newest">Newest First</option>
+          <option value="title">Title A–Z</option>
+        </select>
+      </div>
+
+      <!-- Genre filter -->
+      <div class="genre-filter reveal" id="genreFilter" role="group"
+           aria-label="Filter by genre">
+        <button class="genre-btn active" data-genre="All" aria-pressed="true">All</button>
+        <button class="genre-btn" data-genre="Fantasy"     aria-pressed="false">Fantasy</button>
+        <button class="genre-btn" data-genre="Sci-Fi"      aria-pressed="false">Sci-Fi</button>
+        <button class="genre-btn" data-genre="Classics"    aria-pressed="false">Classics</button>
+        <button class="genre-btn" data-genre="Horror"      aria-pressed="false">Horror</button>
+        <button class="genre-btn" data-genre="Epic Fantasy" aria-pressed="false">Epic Fantasy</button>
+        <button class="genre-btn" data-genre="Political"   aria-pressed="false">Political</button>
+        <button class="genre-btn" data-genre="Dystopian"   aria-pressed="false">Dystopian</button>
+        <button class="genre-btn" data-genre="Magic"       aria-pressed="false">Magic</button>
+      </div>
+
+      <!-- Book grid -->
+      <div id="bookGrid" class="book-grid" aria-live="polite" aria-label="Books"></div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="empty-state" style="display:none" role="status">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <p>No books found matching your criteria.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Footer ────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="./index.html" class="logo" aria-label="Legendary Reads home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             class="logo-icon" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <span>Legendary<span class="logo-accent">Reads</span></span>
+      </a>
+      <p class="footer-text">Crafted with heart for book lovers everywhere.</p>
+      <p class="footer-copy">&copy; <span id="year"></span> Legendary Reads. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
